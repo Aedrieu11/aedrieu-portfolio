@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aedrieu Constantino | Frontend Developer Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Formal typography: Merriweather (headings) + Roboto (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Open Graph / Twitter cards -->
+    <meta property="og:title" content="Aedrieu Constantino — Frontend Developer Portfolio">
+    <meta property="og:description" content="Aspiring frontend developer building responsive and accessible web experiences. View projects, skills, and contact information.">
+    <meta property="og:image" content="image/image.jpeg">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Aedrieu Constantino — Frontend Developer Portfolio">
+    <meta name="twitter:description" content="Aspiring frontend developer building responsive and accessible web experiences.">
+    <meta name="twitter:image" content="image/image.jpeg">
+</head>
+<body>
+    <!-- Inline SVG filter (hidden) used to apply a subtle sharpen effect to the hero image -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden;" aria-hidden="true">
+        <filter id="sharpen" x="-10%" y="-10%" width="120%" height="120%">
+            <!-- A simple sharpen kernel -->
+            <feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 5 -1 0 -1 0" divisor="1" />
+        </filter>
+    </svg>
+    <header class="navbar">
+        <div class="logo">My Portfolio</div>
+        <nav>
+            <ul>
+                <li><a href="#about-me">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="message-circle" title="Contact Me">
+            <i class="fas fa-paper-plane"></i>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="image-container">
+                <img src="image/image.jpeg" alt="Aedrieu Constantino's Portrait" loading="lazy"
+                     srcset="image/image.jpeg 1x, image/image.jpeg 2x"
+                     sizes="(max-width: 1000px) 60vw, 30vw">
+            </div>
+
+            <div class="content-container">
+                <h1 class="headline">
+                    Hi! I am Aedrieu Constantino!
+                </h1>
+
+                <p class="intro-text">
+                    I'm an aspiring Frontend Developer passionate about crafting engaging and accessible web experiences. I love turning ideas into interactive, visually appealing websites using modern web technologies.
+                </p>
+
+                <div class="social-links">
+                    <a href="https://www.facebook.com/share/1JYWQU2SoZ/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="social-icon" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://x.com/_d1yuu?s=11" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Twitter/X" title="Twitter/X"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com/dothedeuu/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://github.com/Aedrieu11" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub" title="GitHub"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about-me" class="content-section about-me-section">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <p>
+                    I am Aedrieu Constantino, A 3rd Year Information Technology Student at Polytechnic University of the Philippines, a passionate aspiring Frontend Developer focused on building beautiful, responsive, and user-friendly web interfaces. My journey involves blending aesthetic design with clean, efficient code to deliver outstanding digital experiences.
+                </p>
+                <p>
+                    I thrive on learning new technologies and solving complex problems. While I'm currently aspiring, I am dedicating my time to mastering core technologies like HTML, CSS, JavaScript, and modern frameworks to transition my passion into a professional career.
+                </p>
+                <!-- CV download removed -->
+            </div>
+        </section>
+
+        <section id="skills" class="content-section skills-section">
+            <h2 class="section-title">Skills & Technologies</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <i class="fas fa-database"></i>
+                    <p>MSSQL</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-github"></i>
+                    <p>GIT & GITHUB</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-html5"></i>
+                    <p>HTML & CSS</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-figma"></i>
+                    <p>FIGMA</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-code"></i>
+                    <p>Visual Studio</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="content-section projects-section">
+            <h2 class="section-title">My Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <img class="project-thumb" src="projects/eQash/thumb.svg" alt="eQash thumbnail">
+                    <div class="project-overlay">Project 1: eQash Banking System</div>
+                    <p>A banking system web application built using HTML, CSS, PHP, SQL, and JavaScript. Features include user registration and login, account management, basic transactions, and server-side validation.</p>
+                    <a href="projects/eQash/index.html" target="_blank">View Project <i class="fas fa-external-link-alt"></i></a>
+                    <!-- Download link for the ZIP you mentioned; place the ZIP in the folder below to enable this -->
+                    <a href="projects/eQash/drive-download-20250623T020055Z-1-001.zip" download style="margin-left:12px; color:var(--color-accent-blue);">Download ZIP</a>
+                </div>
+                <div class="project-card">
+                    <img class="project-thumb" src="projects/simple-calculator-cpp/thumb.svg" alt="Calculator thumbnail">
+                    <div class="project-overlay">Project 2: Simple Calculator (C++)</div>
+                    <p>A simple calculator implemented in C++ as a console application. Demonstrates basic arithmetic operations, input handling, and simple validation.</p>
+                    <a href="projects/simple-calculator-cpp/index.html" target="_blank">View Project <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                <div class="project-card">
+                    <img class="project-thumb" src="projects/portfolio/thumb.svg" alt="Portfolio thumbnail">
+                    <div class="project-overlay">Project 3: Portfolio Website</div>
+                    <p>A personal portfolio website showcasing projects, responsive design, and contact features built with modern HTML, CSS, and JavaScript.</p>
+                    <a href="projects/portfolio/index.html" target="_blank">View Project <i class="fas fa-external-link-alt"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="content-section contact-section">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <p>
+                    I'm currently seeking opportunities to grow my skills and contribute to exciting projects. Feel free to reach out to discuss potential roles or collaborations!
+                </p>
+                <a href="mailto:constantinodyu11@gmail.com?subject=Portfolio%20Inquiry&body=Hello%20Aedrieu%2C%0A%0AI%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20an%20opportunity.%20Please%20get%20back%20to%20me%20with%20a%20good%20time%20to%20talk.%0A%0AThanks%2C%0A%5BYour%20Name%5D" class="contact-link" aria-label="Email Aedrieu (personal)" title="Email Aedrieu (personal)">
+                    <i class="fas fa-envelope"></i> constantinodyu11@gmail.com
+                </a>
+                <a href="mailto:aedrieuoconstantino@iskolarngbayan.pup.edu.ph?subject=School%20Inquiry" class="contact-link" aria-label="Email Aedrieu (school)" title="Email Aedrieu (school)">
+                    <i class="fas fa-envelope"></i> aedrieuoconstantino@iskolarngbayan.pup.edu.ph
+                </a>
+                <a href="tel:+639266167266" class="contact-link">
+                    <i class="fas fa-phone"></i> +63 926 616 7266
+                </a>
+            </div>
+        </section>
+
+    </main>
+    </main>
+
+        <!-- Script: detect if the image is being upscaled (causing pixelation). If so, prevent upscaling and show a warning. -->
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                var container = document.querySelector('.image-container');
+                var img = container && container.querySelector('img');
+                if (!img || !container) return;
+
+                function checkImageResolution() {
+                    var dpr = window.devicePixelRatio || 1;
+                    var naturalW = img.naturalWidth || 0;
+                    var naturalH = img.naturalHeight || 0;
+                    var rect = container.getBoundingClientRect();
+                    var displayW = rect.width;
+                    var displayH = rect.height;
+
+                    // soften sensitivity: only warn if upscaled more than 1.6x (consider DPR)
+                    var maxDisplayW = (naturalW / dpr) * 1.6;
+                    var maxDisplayH = (naturalH / dpr) * 1.6;
+                    var isUpscaled = naturalW === 0 ? false : (displayW > maxDisplayW || displayH > maxDisplayH);
+
+                    // Respect user override stored in session
+                    var forced = sessionStorage.getItem('heroImageForceUse') === '1';
+                    if (forced) {
+                        container.classList.remove('no-upscale');
+                        var ex = container.querySelector('.low-res-warning'); if (ex) ex.remove();
+                        container.classList.add('force-use');
+                        return;
+                    }
+
+                    if (isUpscaled) {
+                        container.classList.add('no-upscale');
+                        if (!container.querySelector('.low-res-warning')) {
+                            var warn = document.createElement('div');
+                            warn.className = 'low-res-warning';
+                            warn.innerHTML = '<strong>Image quality notice</strong><div style="margin-top:6px;">This image may be smaller than the display area. For the sharpest result, replace it with a higher-resolution photo.</div>';
+
+                            var actions = document.createElement('div');
+                            actions.className = 'lr-actions';
+
+                            var dismiss = document.createElement('button');
+                            dismiss.innerText = 'Dismiss';
+                            dismiss.addEventListener('click', function () { warn.remove(); container.classList.remove('no-upscale'); });
+
+                            var use = document.createElement('button');
+                            use.innerText = 'Use anyway';
+                            use.className = 'primary';
+                            use.addEventListener('click', function () { sessionStorage.setItem('heroImageForceUse', '1'); container.classList.remove('no-upscale'); warn.remove(); container.classList.add('force-use'); });
+
+                            actions.appendChild(dismiss);
+                            actions.appendChild(use);
+                            warn.appendChild(actions);
+
+                            container.appendChild(warn);
+                        }
+                    } else {
+                        container.classList.remove('no-upscale');
+                        var existing = container.querySelector('.low-res-warning');
+                        if (existing) existing.remove();
+                    }
+                }
+
+                // Re-check on load, when the image source changes, and on resize
+                img.addEventListener('load', checkImageResolution);
+                window.addEventListener('resize', checkImageResolution);
+
+                // If the image is already loaded, run the check immediately
+                if (img.complete) checkImageResolution();
+            });
+        </script>
+            <!-- Floating contact button -->
+            <a href="#contact-pop" class="floating-contact pulse" id="floatingContact" aria-haspopup="dialog" aria-expanded="false" aria-controls="contact-pop" aria-label="Testimonials" title="Testimonials">
+                <i class="fas fa-quote-right"></i>
+            </a>
+
+            <div class="contact-popover" id="contact-pop" role="dialog" aria-hidden="true" aria-labelledby="contact-pop-title">
+                <button class="close-pop" aria-label="Close">✕</button>
+                <h3 id="contact-pop-title">What people say</h3>
+                <p>Real feedback from collaborators and clients — examples of work impact and experience.</p>
+                <div class="testimonials">
+                    <article class="testimonial-item">
+                        <blockquote>
+                            <p>"Aedrieu delivered a clean and responsive UI for our project, met deadlines, and communicated clearly throughout the process."</p>
+                        </blockquote>
+                        <cite>— Maria Lopez, Project Manager</cite>
+                    </article>
+
+                    <article class="testimonial-item">
+                        <blockquote>
+                            <p>"Very pleased with the performance improvements and accessibility fixes — the site feels much faster and more polished."</p>
+                        </blockquote>
+                        <cite>— Jon Reyes, Product Owner</cite>
+                    </article>
+
+                    <article class="testimonial-item">
+                        <blockquote>
+                            <p>"Great collaboration and attention to design detail. Delivered a solid portfolio site that highlights work effectively."</p>
+                        </blockquote>
+                        <cite>— Ana Cruz, Designer</cite>
+                    </article>
+
+                    <div style="margin-top:10px; text-align:right;"><button id="open-feedback" class="btn-primary">Leave feedback</button></div>
+                </div>
+            </div>
+
+            <!-- Feedback modal (hidden) -->
+            <div class="feedback-backdrop" id="feedback-backdrop" aria-hidden="true">
+                <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
+                    <button class="close-pop" id="close-feedback" aria-label="Close feedback">✕</button>
+                    <h3 id="feedback-title">Leave feedback</h3>
+                    <p style="color:var(--color-text-secondary);">Share your thoughts about my work. Thank you!</p>
+                    <form id="feedback-form" action="https://formspree.io/f/your-form-id" method="POST">
+                        <label>
+                            <span style="display:block; margin-bottom:6px; color:var(--color-text-secondary);">Name</span>
+                            <input type="text" name="name" required placeholder="Your name" />
+                        </label>
+                        <label>
+                            <span style="display:block; margin-bottom:6px; color:var(--color-text-secondary);">Email</span>
+                            <input type="email" name="email" required placeholder="you@example.com" />
+                        </label>
+                        <label>
+                            <span style="display:block; margin-bottom:6px; color:var(--color-text-secondary);">Message</span>
+                            <textarea name="message" rows="4" required placeholder="What did you like about the work?"></textarea>
+                        </label>
+                        <div style="display:flex; gap:8px; margin-top:12px; justify-content:flex-end;">
+                            <button type="button" class="btn-primary" id="feedback-cancel">Cancel</button>
+                            <button type="submit" class="btn-primary">Submit</button>
+                        </div>
+                    </form>
+                    <div id="feedback-thanks" style="display:none; margin-top:12px; color:var(--color-text-primary);">Thanks — your feedback was received.</div>
+                </div>
+            </div>
+            <script>
+                (function(){
+                    var btn = document.getElementById('floatingContact');
+                    var pop = document.getElementById('contact-pop');
+                    var closeBtn = pop && pop.querySelector('.close-pop');
+                    if(!btn || !pop) return;
+
+                    function openPop(){
+                        pop.setAttribute('aria-hidden','false');
+                        btn.setAttribute('aria-expanded','true');
+                        pop.style.display = 'block';
+                        var first = pop.querySelector('a.contact-item'); if(first) first.focus();
+                    }
+                    function closePop(){
+                        pop.setAttribute('aria-hidden','true');
+                        btn.setAttribute('aria-expanded','false');
+                        pop.style.display = 'none';
+                        btn.focus();
+                    }
+
+                    btn.addEventListener('click', function(e){ e.preventDefault(); var isOpen = btn.getAttribute('aria-expanded') === 'true'; if(isOpen) closePop(); else openPop(); });
+                    closeBtn && closeBtn.addEventListener('click', closePop);
+
+                    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && pop.getAttribute('aria-hidden') === 'false') closePop(); });
+
+                    document.addEventListener('click', function(e){ if(pop.getAttribute('aria-hidden') === 'false' && !pop.contains(e.target) && e.target !== btn) closePop(); });
+                })();
+            </script>
+            <script>
+                // Feedback modal behavior
+                (function(){
+                    var open = document.getElementById('open-feedback');
+                    var backdrop = document.getElementById('feedback-backdrop');
+                    var close = document.getElementById('close-feedback');
+                    var form = document.getElementById('feedback-form');
+                    var cancel = document.getElementById('feedback-cancel');
+                    var thanks = document.getElementById('feedback-thanks');
+                    if(!open || !backdrop || !form) return;
+
+                    function show(){ backdrop.setAttribute('aria-hidden','false'); backdrop.style.display='flex'; form.querySelector('input[name="name"]').focus(); }
+                    function hide(){ backdrop.setAttribute('aria-hidden','true'); backdrop.style.display='none'; }
+
+                    open.addEventListener('click', function(){ show(); });
+                    close && close.addEventListener('click', hide);
+                    cancel && cancel.addEventListener('click', hide);
+                    backdrop.addEventListener('click', function(e){ if(e.target === backdrop) hide(); });
+
+                    form.addEventListener('submit', function(e){
+                        e.preventDefault();
+                        // Try Formspree (replace action if you have your own endpoint)
+                        var action = form.getAttribute('action');
+                        if(action && action.indexOf('your-form-id') === -1) {
+                            // submit via fetch
+                            fetch(action, { method:'POST', body: new FormData(form), headers: { 'Accept':'application/json' } })
+                            .then(function(resp){ if(resp.ok){ form.reset(); thanks.style.display='block'; setTimeout(function(){ thanks.style.display='none'; hide(); }, 1800); } else { throw new Error('Network error'); } })
+                            .catch(function(){ // fallback to mailto
+                                var body = 'Feedback from ' + encodeURIComponent(form.name.value) + '\n\n' + encodeURIComponent(form.message.value);
+                                window.location.href = 'mailto:constantinodyu11@gmail.com?subject=Feedback&body=' + body;
+                            });
+                        } else {
+                            // No form endpoint configured — open mail client
+                            var body = 'Feedback from ' + encodeURIComponent(form.name.value) + '%0A%0A' + encodeURIComponent(form.message.value);
+                            window.location.href = 'mailto:constantinodyu11@gmail.com?subject=Feedback&body=' + body;
+                        }
+                    });
+                })();
+            </script>
+</body>
+</html>

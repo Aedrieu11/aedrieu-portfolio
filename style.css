@@ -1,0 +1,411 @@
+/* --- Global Styles and Variables --- */
+:root {
+    --color-background: #121217; /* Very dark background */
+    --color-grid-line: rgba(255, 255, 255, 0.08); /* Faint white lines */
+    --color-text-primary: #ffffff;
+    --color-text-secondary: #999999;
+    --color-accent-blue: #007bff; /* Bright blue for the image overlay & accents */
+    --padding-sides: 5%;
+    --header-height: 80px;
+    --section-spacing: 120px; /* Space between the new sections */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; /* Formal but clean body font */
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    min-height: 100vh;
+    /* Apply the main repeating grid background */
+    background-image: linear-gradient(to right, var(--color-grid-line) 1px, transparent 1px),
+                      linear-gradient(to bottom, var(--color-grid-line) 1px, transparent 1px);
+    background-size: 100px 100px;
+}
+
+/* --- Utility Classes for new sections --- */
+.content-section {
+    padding: var(--section-spacing) var(--padding-sides);
+    border-top: 1px solid var(--color-grid-line); /* Separator line */
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-family: 'Merriweather', Georgia, 'Times New Roman', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    margin-bottom: 50px;
+    color: var(--color-text-primary);
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--color-accent-blue);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+/* --- Hero Section (Existing styles) --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: var(--header-height);
+    padding: 0 var(--padding-sides);
+    position: sticky; /* Keep the nav bar visible */
+    top: 0;
+    background-color: var(--color-background);
+    z-index: 100;
+    border-bottom: 1px solid var(--color-grid-line);
+}
+/* ... (Rest of existing navbar, logo, message-circle, hero-section, 
+      image-container, content-container, headline, intro-text, social-links styles remain here) ... */
+.logo { font-weight: bold; font-size: 1.25rem; }
+.navbar ul { list-style: none; display: flex; }
+.navbar ul li { margin-left: 30px; }
+.navbar ul li a { text-decoration: none; color: var(--color-text-secondary); transition: color 0.3s; }
+.navbar ul li a:hover { color: var(--color-text-primary); }
+.message-circle { width: 40px; height: 40px; border: 2px solid var(--color-text-secondary); border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; transition: border-color 0.3s; }
+.message-circle:hover { border-color: var(--color-accent-blue); }
+.hero-section { display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px; padding: 60px var(--padding-sides); padding-top: 0; min-height: calc(100vh - var(--header-height)); align-items: center; }
+.image-container { position: relative; width: 100%; padding-top: 100%; overflow: hidden; background-color: var(--color-accent-blue); clip-path: polygon(0 0, 100% 0, 100% 90%, 80% 100%, 0 100%); }
+.image-container img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Remove the heavy grayscale + soft-light blend so the photo appears natural */
+    mix-blend-mode: normal;
+    /* Fallback: boost contrast and saturation even if SVG filters aren't supported */
+    filter: contrast(1.05) saturate(1.08) brightness(1);
+    transition: transform 0.45s ease, filter 0.35s ease;
+}
+
+/* If the browser supports SVG filters in CSS, apply the sharpen filter on top of the fallback */
+@supports (filter: url(#sharpen)) {
+    .image-container img {
+        filter: url(#sharpen) contrast(1.05) saturate(1.08) brightness(1);
+    }
+
+    .image-container:hover img {
+        transform: scale(1.03);
+        /* Slightly increase sharpening and contrast on hover for a crisp feel */
+        filter: url(#sharpen) contrast(1.12) saturate(1.12) brightness(1.02);
+    }
+}
+
+/* Ensure hover behavior in browsers that don't support @supports(url) still has a slight scale up */
+.image-container:hover img { transform: scale(1.03); }
+
+/* When a low-resolution image is detected, stop it from being scaled up to avoid pixelation */
+.image-container.no-upscale img {
+    /* Use contain so the image won't be enlarged to fill the whole container */
+    object-fit: contain;
+    /* Prevent any transform scaling from hover */
+    transform: none !important;
+}
+
+/* Warning overlay for low-resolution images */
+.low-res-warning {
+    /* Less intrusive banner in the corner with actions */
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    transform: none;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    max-width: 320px;
+    text-align: left;
+    line-height: 1.35;
+    z-index: 40;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+
+.low-res-warning .lr-actions { margin-top: 8px; display:flex; gap:8px; justify-content:flex-end; }
+.low-res-warning button { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.12); padding:6px 10px; border-radius:4px; cursor:pointer; font-size:0.9rem; }
+.low-res-warning button:hover { background: rgba(255,255,255,0.04); }
+.low-res-warning .primary { border-color: var(--color-accent-blue); color: var(--color-accent-blue); }
+.low-res-warning .primary:hover { background: rgba(0,123,255,0.08); color: var(--color-text-primary); }
+
+/* When user forces use, hide the overlay */
+.image-container.force-use .low-res-warning { display: none !important; }
+.content-container { padding-right: 20%; }
+.headline { font-family: 'Merriweather', Georgia, 'Times New Roman', serif; font-size: 3.2rem; font-weight: 700; line-height: 1.08; margin-bottom: 20px; }
+.intro-text { color: var(--color-text-secondary); line-height: 1.75; margin-top: 30px; max-width: 560px; font-size: 1.05rem; }
+.social-links { display: flex; margin-top: 30px; }
+.social-icon { display: flex; justify-content: center; align-items: center; width: 40px; height: 40px; margin-right: 15px; color: var(--color-text-secondary); font-size: 1.1rem; transition: color 0.3s, transform 0.3s; }
+.social-icon:hover { color: var(--color-accent-blue); transform: translateY(-3px); }
+
+/* --- ABOUT ME Section Styles --- */
+.about-content p {
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    max-width: 800px;
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 10px 25px;
+    margin-top: 20px;
+    border: 2px solid var(--color-accent-blue);
+    color: var(--color-accent-blue);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-accent-blue);
+    color: var(--color-background);
+}
+
+/* --- SKILLS Section Styles --- */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.skill-card {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    text-align: center;
+    border-radius: 8px;
+    transition: background-color 0.3s, transform 0.3s;
+    border: 1px solid transparent;
+}
+
+.skill-card:hover {
+    background-color: rgba(0, 123, 255, 0.1);
+    transform: translateY(-5px);
+    border-color: var(--color-accent-blue);
+}
+
+.skill-card i {
+    font-size: 3rem;
+    color: var(--color-accent-blue);
+    margin-bottom: 15px;
+}
+
+.skill-card p {
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+/* --- PROJECTS Section Styles --- */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.project-card {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    overflow: hidden;
+    padding: 25px;
+    transition: background-color 0.3s;
+    border-left: 3px solid transparent;
+}
+
+.project-thumb {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+    margin-bottom: 12px;
+    background: rgba(255,255,255,0.02);
+}
+
+.project-card:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+    border-left-color: var(--color-accent-blue);
+}
+
+.project-overlay {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: 10px;
+}
+
+.project-card p {
+    color: var(--color-text-secondary);
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.project-card a {
+    color: var(--color-accent-blue);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.project-card a:hover {
+    text-decoration: underline;
+}
+
+/* --- CONTACT Section Styles --- */
+.contact-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 600px;
+}
+
+.contact-content p {
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.contact-link {
+    color: var(--color-text-primary);
+    text-decoration: none;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    transition: color 0.3s;
+}
+
+.contact-link i {
+    margin-right: 10px;
+    color: var(--color-accent-blue);
+}
+
+.contact-link:hover {
+    color: var(--color-accent-blue);
+}
+
+/* Floating contact button */
+.floating-contact {
+    position: fixed;
+    right: 20px;
+    bottom: 22px;
+    width: 52px;
+    height: 52px;
+    background: var(--color-accent-blue);
+    color: var(--color-background);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.5);
+    z-index: 200;
+    text-decoration: none;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.floating-contact i { font-size: 1.05rem; }
+.floating-contact:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.55); }
+.floating-contact:focus { outline: 3px solid rgba(0,123,255,0.25); }
+
+/* Pulse animation to draw attention */
+.pulse { animation: pulse 2.6s infinite; }
+@keyframes pulse {
+  0% { box-shadow: 0 6px 18px rgba(0,123,255,0.12); transform: scale(1); }
+  50% { box-shadow: 0 18px 34px rgba(0,123,255,0.18); transform: scale(1.06); }
+  100% { box-shadow: 0 6px 18px rgba(0,123,255,0.12); transform: scale(1); }
+}
+
+/* Tooltip */
+.floating-contact[title]:hover::after {
+    content: attr(title);
+    position: absolute;
+    bottom: 78px;
+    right: 50%;
+    transform: translateX(50%);
+    background: rgba(0,0,0,0.75);
+    color: #fff;
+    padding: 6px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    z-index: 210;
+}
+
+@media (max-width:480px) {
+    .floating-contact { display: none; }
+}
+
+/* Contact popover (appears above the floating button) */
+.contact-popover {
+    position: fixed;
+    right: 20px;
+    bottom: 86px; /* sits above the floating button */
+    width: 280px;
+    background: linear-gradient(180deg, rgba(18,18,23,0.98), rgba(12,12,16,0.98));
+    color: var(--color-text-primary);
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+    padding: 14px;
+    z-index: 250;
+    display: none; /* toggled via JS */
+}
+.contact-popover[aria-hidden="false"] { display: block; }
+.contact-popover h3 { margin: 0 0 8px 0; font-family: 'Merriweather', serif; font-size: 1.05rem; }
+.contact-popover p { margin: 0 0 10px 0; color: var(--color-text-secondary); font-size: 0.95rem; }
+.contact-popover .contact-actions { display:flex; flex-direction:column; gap:8px; }
+.contact-popover a.contact-item { display:flex; align-items:center; gap:10px; text-decoration:none; padding:8px 10px; border-radius:6px; color:var(--color-text-primary); background: rgba(255,255,255,0.02); }
+.contact-popover a.contact-item:hover { background: rgba(0,123,255,0.06); color:var(--color-text-primary); }
+.contact-popover a.contact-item i { width:24px; text-align:center; }
+.contact-popover .close-pop { position:absolute; top:8px; right:8px; background:transparent; border:none; color:var(--color-text-secondary); cursor:pointer; font-size:0.9rem; }
+
+@media (max-width:600px) {
+    .contact-popover { right: 12px; left: 12px; bottom: 86px; width: auto; }
+}
+
+/* Testimonials inside popover */
+.testimonials { display:flex; flex-direction:column; gap:12px; margin-top:10px; }
+.testimonial-item { background: rgba(255,255,255,0.02); padding:10px; border-radius:8px; }
+.testimonial-item blockquote { margin:0; font-style:italic; color: #dfe9f3; }
+.testimonial-item cite { display:block; margin-top:8px; color: var(--color-text-secondary); font-size:0.85rem; }
+
+/* Feedback modal/backdrop */
+.feedback-backdrop { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,0.5); z-index: 400; }
+.feedback-backdrop[aria-hidden="false"] { display: flex; }
+.feedback-modal { width: 420px; max-width: calc(100% - 32px); background: var(--color-background); padding: 18px; border-radius: 10px; box-shadow: 0 18px 40px rgba(0,0,0,0.7); position: relative; }
+.feedback-modal input, .feedback-modal textarea { width: 100%; padding:10px 12px; border-radius:6px; border:1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.02); color:var(--color-text-primary); }
+.feedback-modal label { display:block; margin-top:12px; }
+.feedback-modal .close-pop { position:absolute; right:12px; top:12px; }
+
+/* small responsive adjustments */
+@media (max-width:520px) {
+    .feedback-modal { padding: 14px; }
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1000px) {
+    /* ... (Existing responsive styles for hero section remain here) ... */
+    .hero-section { grid-template-columns: 1fr; padding-bottom: 60px; }
+    .content-container { padding-right: 0; }
+    .image-container { padding-top: 60%; max-width: 400px; margin: 0 auto; clip-path: none; }
+    .headline { font-size: 2.5rem; }
+    .navbar nav { display: none; }
+    
+    .content-section {
+        padding: 80px var(--padding-sides); /* Reduce padding on mobile */
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+}

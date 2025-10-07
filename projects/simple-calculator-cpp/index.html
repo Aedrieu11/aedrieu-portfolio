@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Simple Calculator (C++)</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    pre { background: rgba(255,255,255,0.03); padding: 16px; border-radius: 6px; overflow:auto; }
+    .actions { margin-top: 18px; }
+    .actions a { margin-right: 12px; }
+  </style>
+</head>
+<body>
+  <main style="padding:60px; max-width:1000px; margin:0 auto; color:var(--color-text-primary);">
+    <h1>Simple Calculator (C++)</h1>
+    <p>A simple console-based calculator implemented in C++. Supports +, -, *, / operations and basic validation.</p>
+
+    <h2>Source Code</h2>
+    <pre><code>
+#include &lt;iostream&gt;
+#include &lt;limits&gt;
+
+int main() {
+    double a, b;
+    char op;
+    std::cout &lt;&lt; "Simple C++ Calculator\n";
+    std::cout &lt;&lt; "Enter expression (e.g. 3 + 4): ";
+    while (std::cin &gt;&gt; a &gt;&gt; op &gt;&gt; b) {
+        double result;
+        bool valid = true;
+        switch (op) {
+            case '+': result = a + b; break;
+            case '-': result = a - b; break;
+            case '*': result = a * b; break;
+            case '/':
+                if (b == 0) {
+                    std::cout &lt;&lt; "Error: Division by zero\n";
+                    valid = false;
+                } else result = a / b;
+                break;
+            default:
+                std::cout &lt;&lt; "Unsupported operator. Use + - * /\n";
+                valid = false;
+        }
+        if (valid) std::cout &lt;&lt; "Result: " &lt;&lt; result &lt;&lt; "\n";
+        std::cout &lt;&lt; "Enter expression (or Ctrl+C to exit): ";
+        // clear any leftover input
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits&lt;std::streamsize&gt;::max(), '\n');
+    }
+    return 0;
+}
+    </code></pre>
+
+    <div class="actions">
+      <a href="calculator.cpp" download class="btn-primary">Download Source</a>
+      <a href="../" class="btn-primary">Back to Projects</a>
+    </div>
+
+    <h2>How to compile (Windows - Visual Studio Developer Command Prompt)</h2>
+    <pre>cl /EHsc calculator.cpp</pre>
+    <p>Or using g++ (MinGW):</p>
+    <pre>g++ -o calculator calculator.cpp
+./calculator</pre>
+  </main>
+</body>
+</html>
